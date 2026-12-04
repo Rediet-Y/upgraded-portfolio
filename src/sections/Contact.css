@@ -1,0 +1,240 @@
+
+.contact {
+  padding: 110px 10% 85px;
+  background: var(--cream);
+}
+
+.contact-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-index {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.contact-heading {
+  padding: 90px 0 75px;
+  text-align: center;
+}
+
+.contact-eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.contact-heading h2 {
+  margin-top: 25px;
+  font-family: var(--font-serif);
+  font-size: clamp(65px, 8vw, 105px);
+  line-height: 0.95;
+  font-weight: 500;
+  letter-spacing: -3px;
+  color: var(--espresso);
+}
+
+.contact-heading h2 span {
+  color: var(--burgundy);
+  font-style: italic;
+}
+
+.contact-heading > p {
+  max-width: 430px;
+  margin: 25px auto 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.contact-main-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 30px;
+  padding: 16px 25px;
+  background: var(--burgundy);
+  color: var(--cream);
+  font-size: 12px;
+  transition: background 0.25s ease;
+}
+
+.contact-main-button:hover {
+  background: var(--wine);
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 30px 20px;
+  color: var(--burgundy);
+  text-align: left;
+  transition: background 0.25s ease;
+}
+
+a.contact-card:hover {
+  background: var(--beige);
+}
+
+.contact-card:not(:last-child) {
+  border-right: 1px solid var(--border);
+}
+
+.contact-card-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+}
+
+.contact-card-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-card-info > span {
+  display: block;
+  color: var(--gold);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.contact-card-info h3 {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-card-info p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+.contact-card-arrow {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.contact-card:hover .contact-card-arrow {
+  transform: translate(3px, -3px);
+}
+
+.contact-email-card {
+  position: relative;
+}
+
+.contact-email-card .contact-card-info h3 {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.contact-card-info > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  font-size: 10px;
+  color: var(--burgundy);
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 3px;
+}
+
+.contact-copy-button {
+  border: none;
+  background: transparent;
+  color: var(--burgundy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  flex-shrink: 0;
+}
+
+.contact-copy-button:hover {
+  color: var(--gold);
+}
+
+.contact-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 30px;
+}
+
+.contact-bottom p {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-style: italic;
+  color: var(--burgundy);
+}
+
+.contact-bottom span {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-card {
+    padding: 25px 10px;
+  }
+
+  .contact-card:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 650px) {
+  .contact {
+    padding: 80px 7% 60px;
+  }
+
+  .contact-heading {
+    padding: 65px 0 55px;
+  }
+
+  .contact-heading h2 {
+    font-size: clamp(55px, 12vw, 75px);
+    letter-spacing: -2px;
+  }
+
+  .contact-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .contact-bottom p {
+    font-size: 21px;
+  }
+}
