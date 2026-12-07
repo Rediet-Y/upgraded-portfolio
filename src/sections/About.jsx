@@ -21,10 +21,10 @@ function About() {
             <span>just code.</span>
           </h2>
 
-          <p className="about-heading-note">
+          {/* <p className="about-heading-note">
             A curious mind, an organized approach,
             and a genuine interest in making things better.
-          </p>
+          </p> */}
         </div>
 
         <div className="about-content">
@@ -47,13 +47,13 @@ function About() {
             solutions I'm proud of.
           </p>
 
-          <a href="#projects" className="about-link">
+          {/* <a href="#projects" className="about-link">
             Explore my work <ArrowUpRight size={16} />
-          </a>
+          </a> */}
         </div>
       </div>
 
-      <div className="about-values">
+      {/* <div className="about-values">
         <div className="about-value">
           <div className="about-value-icon">
             <Code2 size={21} />
@@ -83,7 +83,7 @@ function About() {
             <p>Caring about the little things that make a difference.</p>
           </div>
         </div>
-      </div>
+      </div> */}
 
       <div className="about-quote">
         <span className="quote-mark">“</span>

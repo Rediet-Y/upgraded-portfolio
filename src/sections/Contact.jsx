@@ -42,14 +42,9 @@ function Contact() {
       </div>
 
       <div className="contact-heading">
-        <span className="contact-eyebrow">
-          HAVE A PROJECT IN MIND?
-        </span>
-
         <h2>
-          Let's create
-          <br />
-          something <span>meaningful.</span>
+          Let's Connect
+         
         </h2>
 
         <p>
@@ -75,10 +70,7 @@ function Contact() {
           </div>
 
           <div className="contact-card-info">
-            <span>PROFESSIONAL NETWORK</span>
-            <h3>LinkedIn</h3>
-            <p>Let's connect professionally.</p>
-          </div>
+            <h3>LinkedIn</h3>          </div>
 
           <ArrowUpRight className="contact-card-arrow" size={20} />
         </a>
@@ -94,9 +86,7 @@ function Contact() {
           </div>
 
           <div className="contact-card-info">
-            <span>FREELANCE PROFILE</span>
             <h3>Upwork</h3>
-            <p>Find me and let's work together.</p>
           </div>
 
           <ArrowUpRight className="contact-card-arrow" size={20} />
@@ -108,7 +98,6 @@ function Contact() {
           </div>
 
           <div className="contact-card-info">
-            <span>DROP ME AN EMAIL</span>
             <h3>{EMAIL}</h3>
             <a href={`mailto:${EMAIL}`}>
               Send an email <ExternalLink size={12} />
@@ -128,9 +117,7 @@ function Contact() {
       </div>
 
       <div className="contact-bottom">
-        <p>
-          Good things start with a conversation.
-        </p>
+     
         <span>LOOKING FORWARD TO HEARING FROM YOU.</span>
       </div>
     </section>

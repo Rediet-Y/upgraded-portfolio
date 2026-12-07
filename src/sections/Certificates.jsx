@@ -33,19 +33,6 @@ function Certificates() {
         <span className="certificates-index">03 / CERTIFICATIONS</span>
       </div>
 
-      <div className="certificates-heading">
-        <h2>
-          Always
-          <br />
-          <span>learning.</span>
-        </h2>
-
-        <p>
-          Every new skill starts with curiosity.
-          A collection of certifications and learning
-          milestones along my journey.
-        </p>
-      </div>
 
       {certificates.length > 0 ? (
         <div className="certificates-grid">
@@ -94,7 +81,7 @@ function Certificates() {
       )}
 
       <div className="certificates-footer">
-        <span>COMMITMENT TO CONTINUOUS LEARNING</span>
+        {/* <span>COMMITMENT TO CONTINUOUS LEARNING</span> */}
         <span>{certificates.length} CERTIFICATES</span>
       </div>
 

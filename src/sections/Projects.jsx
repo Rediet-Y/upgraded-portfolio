@@ -48,7 +48,7 @@ function Projects() {
     <section className="projects" id="projects">
       <div className="projects-top">
         <span className="section-label">
-          <span></span> SELECTED WORK
+          <span></span>EXPLORE MY WORK
         </span>
 
         <span className="projects-index">02 / PROJECTS</span>
@@ -57,21 +57,19 @@ function Projects() {
       <div className="projects-heading">
         <div>
           <h2>
-            Things I've
-            <br />
-            <span>built.</span>
+            Things I've built.
           </h2>
         </div>
 
-        <p>
+        {/* <p>
           A collection of applications and digital solutions
           I've contributed to, built, and developed along
           my engineering journey.
-        </p>
+        </p> */}
       </div>
 
       <div className="projects-toolbar">
-        <span>EXPLORE MY WORK</span>
+        {/* <span>EXPLORE MY WORK</span> */}
 
         <div className="project-filters">
           {filters.map((filter) => (
@@ -159,11 +157,7 @@ function Projects() {
         </div>
       )}
 
-      <div className="projects-footer">
-        <span>
-          MORE PROJECTS WILL BE ADDED AS THE COLLECTION GROWS.
-        </span>
-      </div>
+    
 
       {selectedProject && (
         <div

@@ -33,6 +33,7 @@
   font-weight: 500;
   letter-spacing: -2px;
   color: var(--espresso);
+  flex-shrink: 0;
 }
 
 .projects-heading h2 span {
@@ -41,7 +42,9 @@
 }
 
 .projects-heading > p {
-  max-width: 350px;
+  flex: 1;
+  max-width: 800px;
+  width: 100%;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.9;
