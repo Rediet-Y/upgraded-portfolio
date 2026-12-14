@@ -1,5 +1,5 @@
 
-import Navbar from './components/navbar';
+import Navbar from './components/Navbar-temp';
 import Footer from './sections/Footer';
 import Hero from './sections/Hero';
 import About from './sections/About';
