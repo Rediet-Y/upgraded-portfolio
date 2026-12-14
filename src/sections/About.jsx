@@ -1,13 +1,53 @@
 
-import { ArrowUpRight, Code2, Lightbulb, Heart } from 'lucide-react';
+import { useState, useEffect } from 'react';
 import './About.css';
 
+// Set your actual start dates here
+const PROFESSIONAL_START_DATE = new Date(2023, 9, 26); // Update this date
+const SOFTWARE_START_DATE = new Date(2025, 1, 1);
+
+// Calculate completed years of experience
+function calculateExperience(startDate) {
+  const today = new Date();
+
+  let years = today.getFullYear() - startDate.getFullYear();
+
+  const anniversaryHasPassed =
+    today.getMonth() > startDate.getMonth() ||
+    (today.getMonth() === startDate.getMonth() &&
+      today.getDate() >= startDate.getDate());
+
+  if (!anniversaryHasPassed) {
+    years--;
+  }
+
+  return Math.max(years, 0);
+}
+
 function About() {
+  const [professionalExperience, setProfessionalExperience] = useState(() =>
+    calculateExperience(PROFESSIONAL_START_DATE)
+  );
+
+  const [softwareExperience, setSoftwareExperience] = useState(() =>
+    calculateExperience(SOFTWARE_START_DATE)
+  );
+
+  useEffect(() => {
+    setProfessionalExperience(
+      calculateExperience(PROFESSIONAL_START_DATE)
+    );
+
+    setSoftwareExperience(
+      calculateExperience(SOFTWARE_START_DATE)
+    );
+  }, []);
+
   return (
     <section className="about" id="about">
       <div className="about-top">
         <span className="section-label">
-          <span></span> A LITTLE ABOUT ME
+          <span></span> ABOUT ME
         </span>
 
         <span className="about-index">01 / ABOUT</span>
@@ -16,84 +56,72 @@ function About() {
       <div className="about-layout">
         <div className="about-heading">
           <h2>
-            More than
+            About
             <br />
-            <span>just code.</span>
+            <span>me.</span>
           </h2>
 
-          {/* <p className="about-heading-note">
-            A curious mind, an organized approach,
-            and a genuine interest in making things better.
-          </p> */}
+          <div className="about-experience">
+            <div className="experience-item">
+              <span className="experience-number">
+                {professionalExperience}+
+              </span>
+
+              <div>
+                <h3>Years of experience</h3>
+                <p>Overall professional experience</p>
+              </div>
+            </div>
+
+            {/* <div className="experience-item">
+              <span className="experience-number">
+                {softwareExperience}+
+              </span>
+
+              <div>
+                <h3>Years in software</h3>
+                <p>Since January 2025</p>
+              </div>
+            </div> */}
+          </div>
         </div>
 
         <div className="about-content">
           <p className="about-intro">
-            I'm a software engineer driven by curiosity,
-            continuous growth, and the desire to build
-            meaningful things.
+            I'm a software engineer with over two year of
+            experience in software development and more
+            than three years of overall professional
+            experience. I'm naturally curious and enjoy
+            learning, exploring ideas, and understanding
+            how things work.
           </p>
 
           <p>
-            I value independence, personal development,
-            and making the most of every opportunity to
-            learn and create.
+            I value independence, personal growth, and
+            making the most of the opportunities that come
+            my way. 
           </p>
 
           <p>
-            I bring an organized, detail-oriented mindset
-            to my work. I enjoy understanding how things
-            work, refining the details, and building
-            solutions I'm proud of.
+            I'm organized and detail-oriented, and I enjoy
+            taking the time to understand a problem before
+            working towards a solution. 
           </p>
-
-          {/* <a href="#projects" className="about-link">
-            Explore my work <ArrowUpRight size={16} />
-          </a> */}
         </div>
       </div>
 
-      {/* <div className="about-values">
-        <div className="about-value">
-          <div className="about-value-icon">
-            <Code2 size={21} />
-          </div>
-          <div>
-            <h3>Thoughtful development</h3>
-            <p>Building practical, well-structured digital solutions.</p>
-          </div>
-        </div>
-
-        <div className="about-value">
-          <div className="about-value-icon">
-            <Lightbulb size={21} />
-          </div>
-          <div>
-            <h3>Continuous learning</h3>
-            <p>Staying curious and improving through every project.</p>
-          </div>
-        </div>
-
-        <div className="about-value">
-          <div className="about-value-icon">
-            <Heart size={21} />
-          </div>
-          <div>
-            <h3>Attention to detail</h3>
-            <p>Caring about the little things that make a difference.</p>
-          </div>
-        </div>
-      </div> */}
-
       <div className="about-quote">
         <span className="quote-mark">“</span>
+
         <div>
           <p>
-            I once read that humans use only 10% of their brains.
+            I once heard that humans use only 10% of their brains.
             My plan is to make it 11%.
           </p>
-          <span>BECAUSE WHY NOT?</span>
+
+          <span>Because WHY NOT?</span>
         </div>
+
         <span className="quote-decoration">11%</span>
       </div>
     </section>
