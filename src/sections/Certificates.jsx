@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,6 +23,34 @@ function Certificates() {
     );
   };
 
+  const closeCertificate = () => {
+    setSelectedIndex(null);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (selectedIndex === null) return;
+
+      if (event.key === 'Escape') {
+        closeCertificate();
+      }
+
+      if (event.key === 'ArrowLeft' && certificates.length > 1) {
+        changeCertificate(-1);
+      }
+
+      if (event.key === 'ArrowRight' && certificates.length > 1) {
+        changeCertificate(1);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedIndex]);
+
   return (
     <section className="certificates" id="certificates">
       <div className="certificates-top">
@@ -30,9 +58,23 @@ function Certificates() {
           <span></span> LEARNING & GROWTH
         </span>
 
-        <span className="certificates-index">03 / CERTIFICATIONS</span>
+        <span className="certificates-index">
+          03 / CERTIFICATIONS
+        </span>
       </div>
 
+      <div className="certificates-heading">
+        <h2>
+          Learning along
+          <br />
+          <span>the way.</span>
+        </h2>
+
+        <p>
+          A collection of certifications and learning milestones
+          that reflect my commitment to continuous growth.
+        </p>
+      </div>
 
       {certificates.length > 0 ? (
         <div className="certificates-grid">
@@ -41,6 +83,7 @@ function Certificates() {
               className="certificate-card"
               key={certificate.id}
               onClick={() => setSelectedIndex(index)}
+              aria-label={`View ${certificate.title}`}
             >
               <div className="certificate-image">
                 <img
@@ -55,9 +98,14 @@ function Certificates() {
               </div>
 
               <div className="certificate-info">
-                <span>CERTIFICATE {String(index + 1).padStart(2, '0')}</span>
+                <span>
+                  CERTIFICATE {String(index + 1).padStart(2, '0')}
+                </span>
+
                 <h3>{certificate.title}</h3>
+
                 <p>{certificate.issuer}</p>
+
                 {certificate.date && (
                   <small>{certificate.date}</small>
                 )}
@@ -81,14 +129,16 @@ function Certificates() {
       )}
 
       <div className="certificates-footer">
-        {/* <span>COMMITMENT TO CONTINUOUS LEARNING</span> */}
-        <span>{certificates.length} CERTIFICATES</span>
+        <span>COMMITMENT TO CONTINUOUS LEARNING</span>
+        <span>
+          {certificates.length} {certificates.length === 1 ? 'CERTIFICATE' : 'CERTIFICATES'}
+        </span>
       </div>
 
       {selectedCertificate && (
         <div
           className="certificate-lightbox"
-          onClick={() => setSelectedIndex(null)}
+          onClick={closeCertificate}
         >
           <div
             className="certificate-lightbox-content"
@@ -99,7 +149,7 @@ function Certificates() {
           >
             <button
               className="certificate-close"
-              onClick={() => setSelectedIndex(null)}
+              onClick={closeCertificate}
               aria-label="Close certificate"
             >
               <X size={22} />
@@ -114,6 +164,10 @@ function Certificates() {
               <div>
                 <h3>{selectedCertificate.title}</h3>
                 <p>{selectedCertificate.issuer}</p>
+
+                {selectedCertificate.date && (
+                  <small>{selectedCertificate.date}</small>
+                )}
               </div>
 
               {certificates.length > 1 && (

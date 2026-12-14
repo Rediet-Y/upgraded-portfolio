@@ -13,7 +13,7 @@ import './Contact.css';
 
 const EMAIL = 'redietyakobw@gmail.com';
 const LINKEDIN_URL = 'https://linkedin.com/in/rediet-yakob-a5973528b/';
-const UPWORK_URL = 'https://www.upwork.com/freelancers/YOUR_USERNAME';
+const UPWORK_URL = 'https://www.upwork.com/freelancers/rediet_yakob';
 
 function Contact() {
   const [copied, setCopied] = useState(false);

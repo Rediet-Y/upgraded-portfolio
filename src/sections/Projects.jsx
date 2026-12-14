@@ -12,7 +12,7 @@ import {
 import projects from '../data/projects';
 import './Projects.css';
 
-const filters = ['All', 'Frontend', 'Backend', 'Full-Stack'];
+const filters = ['All', 'Frontend', 'Full-Stack'];
 
 function Projects() {
   const [activeFilter, setActiveFilter] = useState('All');
@@ -22,9 +22,21 @@ function Projects() {
   const filteredProjects =
     activeFilter === 'All'
       ? projects
-      : projects.filter(
-          (project) => project.category === activeFilter
-        );
+      : projects.filter((project) => {
+          if (activeFilter === 'Frontend') {
+            return project.category === 'Frontend Development';
+          }
+
+          if (activeFilter === 'Backend') {
+            return project.category === 'Backend Development';
+          }
+
+          if (activeFilter === 'Full-Stack') {
+            return project.category === 'Full-Stack Development';
+          }
+
+          return false;
+        });
 
   const openProject = (project) => {
     setSelectedProject(project);
@@ -37,7 +49,10 @@ function Projects() {
   };
 
   const changeImage = (direction) => {
-    const total = selectedProject.screenshots.length;
+    const screenshots = selectedProject?.screenshots || [];
+    const total = screenshots.length;
+
+    if (total <= 1) return;
 
     setActiveImage((current) =>
       (current + direction + total) % total
@@ -56,21 +71,11 @@ function Projects() {
 
       <div className="projects-heading">
         <div>
-          <h2>
-            Things I've built.
-          </h2>
+          <h2>Things I've worked on.</h2>
         </div>
-
-        {/* <p>
-          A collection of applications and digital solutions
-          I've contributed to, built, and developed along
-          my engineering journey.
-        </p> */}
       </div>
 
       <div className="projects-toolbar">
-        {/* <span>EXPLORE MY WORK</span> */}
-
         <div className="project-filters">
           {filters.map((filter) => (
             <button
@@ -87,67 +92,102 @@ function Projects() {
       </div>
 
       <div className="projects-grid">
-        {filteredProjects.map((project, index) => (
-          <article
-            className="project-card"
-            key={project.id}
-            onClick={() => openProject(project)}
-          >
-            <div className="project-preview">
-              <div className="project-preview-top">
-                <span>{project.shortTitle}</span>
-                <span>0{index + 1}</span>
-              </div>
+        {filteredProjects.map((project, index) => {
+          const screenshots = project.screenshots || [];
+          const hasScreenshot = screenshots.length > 0;
 
-              <div className="project-preview-center">
-                <div className="project-preview-icon">
-                  <Layers3 size={30} />
-                </div>
-
-                <span>APPLICATION PREVIEW</span>
-                <small>
-                  Screenshots coming soon
-                </small>
-              </div>
-
-              <div className="project-preview-bottom">
-                <span>{project.category.toUpperCase()}</span>
-                <Code2 size={16} />
-              </div>
-
-              <div className="project-open-icon">
-                <ArrowUpRight size={20} />
-              </div>
-            </div>
-
-            <div className="project-card-content">
-              <div className="project-card-title">
-                <div>
-                  <span className="project-category">
-                    {project.category}
-                  </span>
-
-                  <h3>{project.title}</h3>
-                </div>
-
-                <ArrowUpRight size={19} />
-              </div>
-
-              <p>{project.description}</p>
-
-              <div className="project-tags">
-                {project.technologies.slice(0, 4).map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-                {project.technologies.length > 4 && (
+          return (
+            <article
+              className="project-card"
+              key={project.id}
+              onClick={() => openProject(project)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  openProject(project);
+                }
+              }}
+            >
+              <div className="project-preview">
+                <div className="project-preview-top">
+                  <span>{project.shortTitle}</span>
                   <span>
-                    +{project.technologies.length - 4}
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
+
+                {hasScreenshot ? (
+                  <div className="project-card-image">
+                    <img
+                      src={screenshots[0]}
+                      alt={`${project.title} application preview`}
+                    />
+
+                    {screenshots.length > 1 && (
+                      <span className="project-image-count">
+                        +{screenshots.length - 1} more
+                      </span>
+                    )}
+                  </div>
+                ) : (
+                  <div className="project-preview-center">
+                    <div className="project-preview-icon">
+                      <Layers3 size={30} />
+                    </div>
+
+                    <span>APPLICATION PREVIEW</span>
+                    <small>Screenshots coming soon</small>
+                  </div>
+                )}
+
+                <div className="project-preview-bottom">
+                  <span>{project.category.toUpperCase()}</span>
+                  <Code2 size={16} />
+                </div>
+
+                <div className="project-open-icon">
+                  <ArrowUpRight size={20} />
+                </div>
+              </div>
+
+              <div className="project-card-content">
+                <div className="project-card-title">
+                  <div>
+                    <span className="project-category">
+                      {project.category}
+                    </span>
+
+                    <h3>{project.title}</h3>
+                  </div>
+
+                  <ArrowUpRight size={19} />
+                </div>
+
+                {project.client && (
+                  <span className="project-client">
+                    {project.client}
                   </span>
                 )}
+
+                <p>{project.description}</p>
+
+                <div className="project-tags">
+                  {project.technologies.slice(0, 4).map((tech) => (
+                    <span key={tech}>{tech}</span>
+                  ))}
+
+                  {project.technologies.length > 4 && (
+                    <span>
+                      +{project.technologies.length - 4}
+                    </span>
+                  )}
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       {filteredProjects.length === 0 && (
@@ -156,8 +196,6 @@ function Projects() {
           will be added soon.
         </div>
       )}
-
-    
 
       {selectedProject && (
         <div
@@ -191,10 +229,16 @@ function Projects() {
                 {selectedProject.title}
               </h2>
 
+              {selectedProject.client && (
+                <span className="project-client">
+                  {selectedProject.client}
+                </span>
+              )}
+
               <p>{selectedProject.description}</p>
 
               <div className="project-modal-gallery">
-                {selectedProject.screenshots.length > 0 ? (
+                {selectedProject.screenshots?.length > 0 ? (
                   <>
                     <img
                       src={selectedProject.screenshots[activeImage]}
@@ -242,22 +286,21 @@ function Projects() {
                 </div>
 
                 <div>
-                  <h4>KEY FEATURES</h4>
-                  <ul>
-                    {selectedProject.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
                   <h4>TECHNOLOGIES</h4>
+
                   <div className="project-tags">
                     {selectedProject.technologies.map((tech) => (
                       <span key={tech}>{tech}</span>
                     ))}
                   </div>
                 </div>
+
+                {selectedProject.status && (
+                  <div>
+                    <h4>PROJECT STATUS</h4>
+                    <p>{selectedProject.status}</p>
+                  </div>
+                )}
               </div>
             </div>
           </div>

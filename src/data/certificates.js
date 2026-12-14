@@ -2,13 +2,18 @@
 const certificates = [
   // Add your actual certificates here.
   // Example:
-  // {
-  //   id: 1,
-  //   title: "Certificate Title",
-  //   issuer: "Issuing Organization",
-  //   date: "2026",
-  //   image: "/certificates/java-certificate.png",
-  // },
+  {
+    title: "Building Wireframes",
+    issuer: "Coursera",
+    date: "2026",
+    image: "/certificates/build.jpg",
+  },
+  {
+    title: "Conduct UX research",
+    issuer: "Coursera",
+    date: "2026",
+    image: "/certificates/conduct.jpg",
+  },
 ];
 
 export default certificates;
