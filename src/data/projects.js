@@ -8,7 +8,7 @@ const projects = [
       "Designed and developed the portfolio from the ground up, including its visual identity, responsive layouts, reusable components, and overall user experience.",
     technologies: [
       "React",
-      "JavaScript",
+      "Spring boot",
       "CSS",
       "Vite",
     ],
@@ -27,7 +27,7 @@ const projects = [
     technologies: [
       "React",
       "Material UI",
-      "JavaScript",
+
     ],
     screenshots: ["/images/projects/sso.png",],
     status: "Completed",
@@ -44,7 +44,7 @@ const projects = [
       "Java",
       "React",
       "Material UI",
-      "JavaScript",
+      "Spring boot",
     ],
     screenshots: ["/images/projects/plan.png",],
     status: "Completed",
@@ -60,7 +60,7 @@ const projects = [
     technologies: [
       "React",
       "Material UI",
-      "JavaScript",
+
     ],
     screenshots: ["/images/projects/risk.png",],
     status: "Completed",
@@ -76,7 +76,7 @@ const projects = [
     technologies: [
       "Laravel",
       "PHP",
-      "JavaScript",
+
     ],
     screenshots: ["/images/projects/loan.png",],
     status: "Completed",
@@ -92,7 +92,7 @@ const projects = [
     technologies: [
       "Laravel",
       "PHP",
-      "JavaScript",
+
     ],
     screenshots: ["/images/projects/loan.png",],
 
